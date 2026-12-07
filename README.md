@@ -17,3 +17,15 @@ verb main() {
     println(string: abs text);
 }
 ```
+
+## Publishing
+
+Tag the commit `v<version>` and push the tag, then publish from a terminal:
+
+```sh
+actus login
+actus publish --package magradze/greeting
+```
+
+The workflow `publish` does the same from GitHub Actions without a token
+(trusted publishing); run it by hand on the tag.

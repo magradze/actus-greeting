@@ -1,15 +1,16 @@
 name: publish
 
+# Run by hand on a tag (Run workflow, then choose the tag v<version>). The usual way to
+# publish is `actus publish --package magradze/greeting` from a terminal.
 on:
-  push:
-    tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 env:
-  ACTUS_VERSION: "0.5.1"
-  ACTUS_SHA256: "4223f1ad1879626f28b890e999fbdb68058a84fd4f37e9fec9e15ba04825229b"
+  ACTUS_VERSION: "0.6.0"
+  ACTUS_SHA256: "11a699e9e4a5719ae94f25e773518278387545d3a46b1b799edaef85f3f348d0"
 
 jobs:
   publish:
@@ -19,7 +20,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - name: Check out the tag
+      - name: Check out the chosen tag
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
@@ -33,9 +34,9 @@ jobs:
             "https://github.com/actus-lang/actus/releases/download/v${ACTUS_VERSION}/$name.tar.xz"
           echo "${ACTUS_SHA256}  $name.tar.xz" | sha256sum -c -
           tar -xJf "$name.tar.xz" -C "$RUNNER_TEMP/actus"
-      # The publish action of actus-lang/registry v0.2.0 (trusted publishing, ADR-0143).
+      # The publish action of actus-lang/registry v0.3.0 (trusted publishing, ADR-0143).
       - name: Publish
-        uses: actus-lang/registry/actions/publish@37e3d8622ebac8435755c70887aad7145372fc68 # v0.2.0
+        uses: actus-lang/registry/actions/publish@8962e5f189bede9a9e03e730ece7fa43703142ce # v0.3.0
         with:
           package: magradze/greeting
           actus: ${{ runner.temp }}/actus/actus-${{ env.ACTUS_VERSION }}-x86_64-unknown-linux-gnu/bin/actus
