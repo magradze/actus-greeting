@@ -1,0 +1,28 @@
+import {
+    open std::string,
+};
+
+"""
+Checks that `hello` returns the 29 bytes of the greeting text.
+
+Inputs: none.
+Outputs: zero when the length is 29, one otherwise or when the length cannot
+be read.
+Errors: none.
+Side effects: none.
+"""
+meta test
+verb hello_returns_the_greeting() -> Int {
+    erg text: String = hello();
+    erg result: Int = 1;
+    erg measured = string_length(text: abs text);
+    case dat measured {
+        Result.Ok(length) => {
+            if length == 29 {
+                result = 0;
+            }
+        },
+        Result.Err(_) => {},
+    };
+    return result;
+}

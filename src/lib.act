@@ -1,0 +1,6 @@
+"""
+Root of the `greeting` library: it opens the modules the library exports.
+"""
+
+"""Re-export the greeting module."""
+open greeting;

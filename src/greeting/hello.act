@@ -1,0 +1,12 @@
+"""
+Returns the greeting of the Actus package registry example.
+
+Inputs: none.
+Outputs: the text `Hello from the Actus registry`, a new string the caller
+owns.
+Errors: none.
+Side effects: none.
+"""
+open verb hello() -> String {
+    return "Hello from the Actus registry";
+}

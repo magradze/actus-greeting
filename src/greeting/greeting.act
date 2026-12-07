@@ -1,0 +1,9 @@
+"""
+The `greeting` module: the greeting text of the Actus registry example.
+
+The facade opens the declarations of its sibling files that other modules
+may use.
+"""
+
+"""Re-export the hello verb."""
+open hello;

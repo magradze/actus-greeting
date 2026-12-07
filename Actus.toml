@@ -1,0 +1,11 @@
+[package]
+name = "greeting"
+version = "0.1.0"
+edition = "alpha"
+kind = "library"
+repository = "https://github.com/magradze/actus-greeting"
+
+[build]
+target = "host"
+profile = "debug"
+runtime = "std"

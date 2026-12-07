@@ -1,0 +1,4 @@
+/capsula/
+*.o
+*.bin
+*.actus
